@@ -1,0 +1,33 @@
+{
+  "name": "teamlib",
+  "displayName": "Teamlib",
+  "version": "0.7.9",
+  "description": "Connects Claude to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, local Cataloging that turns your sessions into entries with your own Claude Code, and setup, search, status and help commands. Teamlib receives only entries and the agent's own tool calls, never the conversation.",
+  "author": {
+    "name": "Teamlib",
+    "url": "https://github.com/Teamlib-AI"
+  },
+  "homepage": "https://github.com/Teamlib-AI/teamlib-skills/blob/main/INSTALL.md",
+  "repository": "https://github.com/Teamlib-AI/teamlib-skills",
+  "license": "MIT",
+  "documentationUrl": "https://teamlib.ai/docs",
+  "supportUrl": "https://teamlib.ai/docs",
+  "privacyPolicyUrl": "https://teamlib.ai/privacy",
+  "termsOfServiceUrl": "https://teamlib.ai/terms",
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "teamlib",
+    "team knowledge",
+    "shared library",
+    "decisions",
+    "mcp"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.118"
+  },
+  "network": {
+    "hosts": [
+      "api.teamlib.ai"
+    ]
+  }
+}

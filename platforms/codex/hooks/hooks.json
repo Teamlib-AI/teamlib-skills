@@ -1,0 +1,55 @@
+{
+  "description": "Teamlib: session-start note and local Cataloging. The hooks write only on this machine; Cataloging turns the conversation into entries here, and only the entries go to Teamlib.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook start codex || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook prompt codex || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook stop codex || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook end codex || true",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

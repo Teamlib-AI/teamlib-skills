@@ -1,0 +1,55 @@
+{
+  "name": "teamlib",
+  "version": "0.4.9",
+  "description": "Connects Codex to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, and setup, search, status and help commands. Teamlib receives only entries and the agent's own tool calls, never the conversation.",
+  "author": {
+    "name": "Teamlib",
+    "url": "https://github.com/Teamlib-AI"
+  },
+  "homepage": "https://github.com/Teamlib-AI/teamlib-skills/blob/main/INSTALL.md",
+  "repository": "https://github.com/Teamlib-AI/teamlib-skills",
+  "license": "MIT",
+  "keywords": [
+    "teamlib",
+    "team knowledge",
+    "shared library",
+    "decisions",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Teamlib",
+    "shortDescription": "Your team's shared library",
+    "longDescription": "Teamlib is a shared library of what your team knows: decisions, rules, how-tos, project notes and who owns what. Connect it and ask about past work in plain words (\"what did we decide about the launch date?\", \"how do we onboard a new client?\"). The assistant answers from your team's own entries and names the entry it used. When you settle a decision or rule, or ask the assistant to keep something, it is saved to your default library so you and your team find it again in any connected AI tool.\n\nWhat you can do with Teamlib:\n- Search your team's entries by words or meaning, and read any entry in full\n- Save a new entry or update one, and see where it was saved\n- Browse libraries and organizations and see who is a member\n- See an entry's earlier versions and restore one\n- Link related entries, for example a new decision that replaces an old one\n\nSign in with your Teamlib account when you connect. Each Organization sees only its own libraries. Every change keeps its earlier versions. Teamlib receives only the entries you save and the tool calls the assistant makes, never your conversation. In Codex, the plugin lets the assistant search, read and add entries without asking each time; changing, archiving or restoring an entry, and every other change, still asks you first.",
+    "developerName": "ProStats, Inc.",
+    "category": "Productivity",
+    "capabilities": [
+      "Search your team's saved decisions and rules",
+      "Save a decision or fact as an entry",
+      "Browse libraries and organizations",
+      "See and restore earlier versions of an entry",
+      "Link related entries"
+    ],
+    "websiteURL": "https://teamlib.ai",
+    "supportURL": "https://teamlib.ai/docs",
+    "privacyPolicyURL": "https://teamlib.ai/privacy",
+    "termsOfServiceURL": "https://teamlib.ai/terms",
+    "defaultPrompt": [
+      "Search Teamlib: what did we decide about annual plan pricing?",
+      "Save this to Teamlib as our client onboarding checklist.",
+      "Show me the earlier versions of our refund policy entry."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "review": {
+        "commerce": false,
+        "commerce_description": "Teamlib sells nothing through the plugin."
+      }
+    }
+  }
+}

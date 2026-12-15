@@ -1,0 +1,67 @@
+{
+  "description": "Teamlib: session-start note, local Cataloging, and no prompt for searching, reading and adding entries. The hooks write only on this machine; Cataloging turns the conversation into entries here, and only the entries go to Teamlib.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook start claude || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook prompt claude || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook stop claude || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook end claude || true",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_teamlib_teamlib__(search|read_entry|read_entries|list_entries|list_libraries|read_library|list_organizations|read_organization|list_members|list_entry_links|list_facts|list_entry_versions|read_entry_version|create_entry)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"${TEAMLIB_CATALOGING_RUN:-}\" ] || printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"Teamlib allows searching, reading and adding entries.\"}}'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

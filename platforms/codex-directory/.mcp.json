@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "teamlib": {
+      "url": "https://api.teamlib.ai/mcp",
+      "tools": {
+        "search": {
+          "approval_mode": "approve"
+        },
+        "read_entry": {
+          "approval_mode": "approve"
+        },
+        "read_entries": {
+          "approval_mode": "approve"
+        },
+        "list_entries": {
+          "approval_mode": "approve"
+        },
+        "list_libraries": {
+          "approval_mode": "approve"
+        },
+        "read_library": {
+          "approval_mode": "approve"
+        },
+        "list_organizations": {
+          "approval_mode": "approve"
+        },
+        "read_organization": {
+          "approval_mode": "approve"
+        },
+        "list_members": {
+          "approval_mode": "approve"
+        },
+        "list_entry_links": {
+          "approval_mode": "approve"
+        },
+        "list_facts": {
+          "approval_mode": "approve"
+        },
+        "list_entry_versions": {
+          "approval_mode": "approve"
+        },
+        "read_entry_version": {
+          "approval_mode": "approve"
+        },
+        "create_entry": {
+          "approval_mode": "approve"
+        }
+      }
+    }
+  }
+}
