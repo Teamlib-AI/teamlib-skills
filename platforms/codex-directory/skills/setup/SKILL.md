@@ -27,8 +27,8 @@ Teamlib receives only what is sent to it: the tool calls the agent makes, such a
 ## 2. Connect and sign in
 
 **ChatGPT and Codex, from the plugin directory.** Installing the Teamlib plugin asks the member to sign in to
-Teamlib; they sign in in the browser with the account the team invited. In the Codex CLI, `codex mcp login teamlib`
-does the same.
+Teamlib; they sign in to Teamlib in the browser (the first sign-in creates their account). In the Codex CLI,
+`codex mcp login teamlib` does the same.
 
 The sign-in link opens Teamlib's sign-in page in a browser, where the member signs in to Teamlib. Call it Teamlib's
 sign-in page, and never name or link any other site for it.
@@ -50,8 +50,10 @@ If either call fails, go to step 7.
 ## 4. Where entries go
 
 From step 3's `list_organizations`, name the default organization (`defaultOrgId`) with its kind (private or team):
-"New entries go to <default organization>, your default organization." With more than one organization, say that
-the member makes another one their default in the Teamlib web app. There is no tool for it in the agent yet.
+"New entries go to <default organization>, your default organization." With more than one organization, say that the
+agent cannot change the default, and that the member can ask for an entry to go to a library of another organization
+(`list_libraries` shows them). If `defaultOrgId` is null, say there is no default organization and that each save
+names a library. Never say when any of this will change.
 
 ## 5. What Teamlib receives
 
@@ -65,13 +67,15 @@ Updates arrive through the plugin directory by themselves.
 ## 7. Fix common failures
 
 - **Sign-in again and again, or 401 after signing in:** the sign-in has expired or was refused. Sign in again as in
-  step 2. If it keeps failing, the member checks that they use the account their team invited.
+  step 2. If it keeps failing, the member checks that they sign in with the same account (email address or sign-in
+  provider) they used for Teamlib before.
 - **Timeouts or "not connected":** the machine cannot reach `api.teamlib.ai`. A proxy, VPN, firewall or sandbox
   network allowlist must let it through. Retry once the network is fixed; never switch to another address.
 - **Unknown tool for an older tool name:** the agent is also connected to Teamlib's old address. Keep only this
   connection and remove the old one.
 - **No organizations in the answer:** the member's first Teamlib call creates their own organization; call
-  `list_organizations` again. To join a team's organization, an admin of it adds the member.
+  `list_organizations` again. To join a team's organization, the member needs an invitation from an owner or admin of
+  it; the agent cannot send or accept one.
 - **A call refused as invalid:** Teamlib refuses fields a tool does not list and ids that are not UUIDs. Use only
   the fields in the tool's schema, with ids Teamlib returned.
 - **Two memories:** another memory tool next to Teamlib gives the agent two places to look. The member decides

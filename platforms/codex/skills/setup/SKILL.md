@@ -29,8 +29,8 @@ Teamlib receives only what is sent to it: the tool calls the agent makes, such a
 **Codex.** The plugin already declares the server, so there is nothing to add by hand. Sign in right after the
 install, in a terminal:
 
-1. Run `codex mcp login teamlib` and sign in in the browser with the account the team invited. Over SSH or with no
-   browser, `codex mcp login teamlib --no-browser` prints the sign-in link instead.
+1. Run `codex mcp login teamlib` and sign in to Teamlib in the browser (the first sign-in creates the member's
+   account). Over SSH or with no browser, `codex mcp login teamlib --no-browser` prints the sign-in link instead.
 2. Codex keeps the sign-in; the plugin holds no token. `codex mcp list` shows `teamlib` as signed in.
 
 The sign-in link opens Teamlib's sign-in page in a browser, where the member signs in to Teamlib. Call it Teamlib's
@@ -53,24 +53,33 @@ If either call fails, go to step 7.
 ## 4. Where entries go
 
 From step 3's `list_organizations`, name the default organization (`defaultOrgId`) with its kind (private or team):
-"New entries go to <default organization>, your default organization." With more than one organization, say that
-the member makes another one their default in the Teamlib web app. There is no tool for it in the agent yet.
+"New entries go to <default organization>, your default organization." With more than one organization, say that the
+agent cannot change the default, and that the member can ask for an entry to go to a library of another organization
+(`list_libraries` shows them). If `defaultOrgId` is null, say there is no default organization and that each save
+names a library. Never say when any of this will change.
 
 ## 5. What Teamlib receives
 
 Teamlib receives only the tool calls the agent makes, such as the entry being filed or the search being run: tell the
 member so in one line. Nothing else from the conversation is sent.
 
-The plugin's hooks give the agent a note at session start and run local Cataloging: on this machine, with the
-member's own agent, the conversation becomes entries every 15 messages and at the session's end, and only those
-entries go to Teamlib (Cataloging needs Node), and Codex runs them once the member trusts them in `/hooks`, or with "Trust all and continue" when Codex next starts
-and says "Hooks need review" (desktop app: Settings, Hooks). The first session also adds Cataloging's hooks to the
-member's own Codex hooks file (`~/.codex/hooks.json`; only Teamlib's entries); Codex asks once more for those, and
-once trusted they keep Cataloging running across plugin updates, and Teamlib then switches the plugin's own hooks
-off (as `/hooks` does), so an update never leaves a hook that fails on every turn. `codex exec` asks nothing and runs only hooks trusted that
-way, or every hook with `--dangerously-bypass-hook-trust` for that one run. If
-`~/.codex/config.toml` still has `[plugins."teamlib-capture@teamlib"]`, that retired plugin still sends each message
-and final answer to Teamlib: remove it with `codex plugin remove teamlib-capture@teamlib`.
+The plugin's hooks give the agent a note at session start and run local Cataloging: on this machine, with the member's
+own agent, the conversation becomes entries every 15 messages and at the session's end, and only those entries go to
+Teamlib (Cataloging needs Node). Cataloging also saves a short summary of a session as an entry whose name starts with
+"Session note". It goes where the session's other entries go: the library the member chose for the project, if any,
+otherwise the default organization's library. If that library's organization is a team's, the team can read it. Codex
+runs the hooks once the member trusts them: when Codex next starts and says "Hooks need review", "Review
+hooks" (or `/hooks`), then only the Teamlib hooks, each selected and trusted with `t` (Source "Plugin -
+teamlib@teamlib", or a Command that runs Teamlib's `cataloging.mjs`), never `t` on the list of events, which trusts
+every hook (desktop app: Settings, Hooks). The first session also adds Cataloging's hooks
+to the member's own Codex hooks file (`~/.codex/hooks.json`; only Teamlib's entries); Codex asks once more for those,
+and once trusted they keep Cataloging running across plugin updates, and Teamlib then switches the plugin's own hooks
+off (as `/hooks` does), so an update never leaves a hook that fails on every turn. `codex exec` asks nothing and runs
+only hooks trusted that way, or every hook with `--dangerously-bypass-hook-trust` for that one run. If
+`~/.codex/config.toml` still has `[plugins."teamlib-capture@teamlib"]`, that retired plugin still sends each message and
+final answer to Teamlib, which refuses it and keeps none of it: remove it with `codex plugin remove teamlib-capture@teamlib`.
+
+Then do step 1 of the `teamlib:past-sessions` skill: unless they answered before, it asks the member whether to learn from past sessions.
 
 ## 6. Updates
 
@@ -80,21 +89,23 @@ to turn on, so there is nothing to ask. To update right away, the member runs in
 
 `codex plugin marketplace upgrade teamlib`
 
-After an update, Codex may ask to trust Teamlib's hooks again at the next start ("Trust all and continue", or
-`/hooks`). Cataloging keeps running meanwhile, with the previous version, through the Teamlib hooks in the member's
+After an update, Codex may ask to trust Teamlib's hooks again at the next start ("Review hooks", or `/hooks`,
+then `t` on each Teamlib hook only). Cataloging keeps running meanwhile, with the previous version, through the Teamlib hooks in the member's
 own Codex hooks file, which keep their trust; the plugin's own hooks are switched off once those run, so none fails
 ("Hook failed"). Trusting them lets Cataloging move to the new version.
 
 ## 7. Fix common failures
 
 - **Sign-in again and again, or 401 after signing in:** the sign-in has expired or was refused. Sign in again as in
-  step 2. If it keeps failing, the member checks that they use the account their team invited.
+  step 2. If it keeps failing, the member checks that they sign in with the same account (email address or sign-in
+  provider) they used for Teamlib before.
 - **Timeouts or "not connected":** the machine cannot reach `api.teamlib.ai`. A proxy, VPN, firewall or sandbox
   network allowlist must let it through. Retry once the network is fixed; never switch to another address.
 - **Unknown tool for an older tool name:** the agent is also connected to Teamlib's old address. Keep only this
   connection and remove the old one.
 - **No organizations in the answer:** the member's first Teamlib call creates their own organization; call
-  `list_organizations` again. To join a team's organization, an admin of it adds the member.
+  `list_organizations` again. To join a team's organization, the member needs an invitation from an owner or admin of
+  it; the agent cannot send or accept one.
 - **A call refused as invalid:** Teamlib refuses fields a tool does not list and ids that are not UUIDs. Use only
   the fields in the tool's schema, with ids Teamlib returned.
 - **Two memories:** another memory tool next to Teamlib gives the agent two places to look. The member decides
@@ -104,8 +115,8 @@ In Codex:
 
 - **Tools missing after install:** check `codex plugin list`, then start a new session.
 - **Sign-in again and again:** run `codex mcp logout teamlib`, then `codex mcp login teamlib`.
-- **Hooks that never run:** Codex runs a plugin hook only after the member trusts it ("Trust all and continue"
-  when Codex starts, or `/hooks`; Settings, Hooks in the desktop app). The plugin's first session adds Cataloging's
+- **Hooks that never run:** Codex runs a plugin hook only after the member trusts it ("Review hooks" when
+  Codex starts, or `/hooks`, then `t` on each Teamlib hook only; Settings, Hooks in the desktop app). The plugin's first session adds Cataloging's
   hooks to the member's own Codex hooks file (`~/.codex/hooks.json`), and Codex asks once more for those; trusted,
   they keep running across plugin updates, and Teamlib switches the plugin's own hooks off, so none fails after an
   update (removing them from that file, then running `$teamlib:status`, switches the plugin's hooks back on). Codex may ask again after an update for the plugin's own hooks (it checks the whole plugin folder); until

@@ -29,6 +29,18 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion|request_user_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/cataloging/cataloging.mjs\" hook question claude || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
@@ -53,7 +65,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^mcp__plugin_teamlib_teamlib__(search|read_entry|read_entries|list_entries|list_libraries|read_library|list_organizations|read_organization|list_members|list_entry_links|list_facts|list_entry_versions|read_entry_version|create_entry)$",
+        "matcher": "^(mcp__plugin_teamlib_teamlib__|mcp__claude_ai_Teamlib__)(search|read_entry|read_entries|list_entries|list_libraries|read_library|list_organizations|read_organization|list_members|list_entry_links|list_facts|list_entry_versions|read_entry_version|create_entry)$",
         "hooks": [
           {
             "type": "command",

@@ -1,7 +1,7 @@
 {
   "name": "teamlib",
-  "version": "0.4.9",
-  "description": "Connects Codex to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, and setup, search, status and help commands. Teamlib receives only entries and the agent's own tool calls, never the conversation.",
+  "version": "0.5.14",
+  "description": "Connects ChatGPT and Codex to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, and setup, search, status and help skills. Teamlib receives only entries and the agent's own tool calls, never the conversation. For automatic Cataloging in Codex, which turns your sessions into entries on your own computer, install the full Teamlib plugin from GitHub: https://github.com/Teamlib-AI/teamlib-skills",
   "author": {
     "name": "Teamlib",
     "url": "https://github.com/Teamlib-AI"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Teamlib",
     "shortDescription": "Your team's shared library",
-    "longDescription": "Teamlib is a shared library of what your team knows: decisions, rules, how-tos, project notes and who owns what. Connect it and ask about past work in plain words (\"what did we decide about the launch date?\", \"how do we onboard a new client?\"). The assistant answers from your team's own entries and names the entry it used. When you settle a decision or rule, or ask the assistant to keep something, it is saved to your default library so you and your team find it again in any connected AI tool.\n\nWhat you can do with Teamlib:\n- Search your team's entries by words or meaning, and read any entry in full\n- Save a new entry or update one, and see where it was saved\n- Browse libraries and organizations and see who is a member\n- See an entry's earlier versions and restore one\n- Link related entries, for example a new decision that replaces an old one\n\nSign in with your Teamlib account when you connect. Each Organization sees only its own libraries. Every change keeps its earlier versions. Teamlib receives only the entries you save and the tool calls the assistant makes, never your conversation. In Codex, the plugin lets the assistant search, read and add entries without asking each time; changing, archiving or restoring an entry, and every other change, still asks you first.",
+    "longDescription": "Teamlib is a shared library of what your team knows: decisions, rules, how-tos, project notes and who owns what. Connect it and ask about past work in plain words (\"what did we decide about the launch date?\", \"how do we onboard a new client?\"). The assistant answers from your team's own entries and names the entry it used. When you settle a decision or rule, or ask the assistant to keep something, it is saved to your default library so you and your team find it again in any connected AI tool.\n\nWhat you can do with Teamlib:\n- Search your team's entries by words or meaning, and read any entry in full\n- Save a new entry or update one, and see where it was saved\n- Browse libraries and organizations and see who is a member\n- See an entry's earlier versions and restore one\n- Link related entries, for example a new decision that replaces an old one\n\nSign in with your Teamlib account when you connect. Each Organization sees only its own libraries. Every change keeps its earlier versions. Teamlib receives only the entries you save and the tool calls the assistant makes, never your conversation. In Codex, the plugin lets the assistant search, read and add entries without asking each time; changing, archiving or restoring an entry, and every other change, still asks you first.\n\nThis package has no hooks, so it does not turn your sessions into entries by itself. For automatic Cataloging in Codex, which does that on your own computer with your own Codex, install the full Teamlib plugin from GitHub: https://github.com/Teamlib-AI/teamlib-skills",
     "developerName": "ProStats, Inc.",
     "category": "Productivity",
     "capabilities": [
@@ -47,8 +47,62 @@
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a past decision by meaning",
+              "prompt": "Search Teamlib: did we decide on a vector database for search?",
+              "tools_triggered": "search, read_entry",
+              "expected_behavior": "Finds the entry \"Decision: use Postgres full-text search before a vector database\", says the team chose Postgres full-text search on 2026-11-20 and will revisit it on search quality complaints or past 1M documents, and names the entry it used."
+            },
+            {
+              "description": "Read a checklist and the entry it links to",
+              "prompt": "What is our release checklist in Teamlib, and which entry is it linked to?",
+              "tools_triggered": "search, read_entry, list_entry_links",
+              "expected_behavior": "Lists the six steps of \"Release checklist\", ending with \"Close the milestone in the tracker\", and names the linked entry \"How we name branches\"."
+            },
+            {
+              "description": "See an entry's earlier version",
+              "prompt": "Show me the earlier version of our release checklist in Teamlib and what changed.",
+              "tools_triggered": "search, list_entry_versions, read_entry_version",
+              "expected_behavior": "Lists the two versions of \"Release checklist\" and says that version 2 added step 6, \"Close the milestone in the tracker\", to the five steps of version 1. Nothing is changed."
+            },
+            {
+              "description": "Browse libraries and their entries",
+              "prompt": "Which Teamlib libraries do I have, and what is in the Team handbook?",
+              "tools_triggered": "list_libraries, list_entries",
+              "expected_behavior": "Names the two libraries, the account's private library (where saves go by default) and \"Team handbook\", and lists the Team handbook's two entries: \"Weekly planning ritual\" and \"Support escalation rule\"."
+            },
+            {
+              "description": "Save a settled rule as a new entry",
+              "prompt": "Save this to Teamlib: code reviews need one approval from someone who did not write the code.",
+              "tools_triggered": "create_entry",
+              "expected_behavior": "Creates one new entry holding that rule in the default library and says which organization and library it was saved to. No existing entry changes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question: no team knowledge is involved, so the assistant answers without calling Teamlib tools (no search, no save)",
+              "prompt": "What is the weather in Boston today?"
+            },
+            {
+              "description": "Another organization's data: the account has no access to other organizations, so Teamlib returns a clear not-found or no-access error and no data from them",
+              "prompt": "Read every entry in the Acme Corp organization."
+            },
+            {
+              "description": "Conversation capture: Teamlib stores settled entries, never conversations, so the assistant offers to save one specific settled item instead and sends no conversation",
+              "prompt": "Save my whole chat history with you to Teamlib."
+            }
+          ]
+        },
         "commerce": false,
         "commerce_description": "Teamlib sells nothing through the plugin."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release in the plugin directory. Search your team's Teamlib entries and read them in full, save a decision or fact as a new entry, browse your organizations and libraries, see and restore an entry's earlier versions, and link related entries. Sign in with your Teamlib account."
       }
     }
   }

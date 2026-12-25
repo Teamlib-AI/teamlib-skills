@@ -1,11 +1,11 @@
 # Teamlib in ChatGPT
 
-Teamlib works in ChatGPT on the web as a listed app. Codex gets a little more, because its plugin can use hooks. Here
-is the difference:
+Teamlib works in ChatGPT on the web as a custom connector. Codex gets a little more, because its plugin can use hooks.
+Here is the difference:
 
 ```text
             ChatGPT (web)          Codex (local)
-            listed app             plugin
+            custom connector       plugin
 FEATURES
 MCP connector        [✓]                [✓]
 Search & recall      [✓]                [✓]
@@ -38,11 +38,15 @@ ranks by meaning and keywords.)
 keeps a reference to where it came from, so it is quick to find later, and it can be linked to related information.
 
 **Session capture.** In Codex and Claude Code, local Cataloging reads your sessions on your own machine, with your own
-agent, and sends Teamlib only the decisions and facts it finds in them, as entries, never the conversation itself
-(an entry can quote a short passage, such as a line of code). Text that looks like a key, a password or an email
-address is masked before anything is filed; this can miss some, so it is a safety net, not a guarantee. ChatGPT on the
-web has no way to run it. No app sends your conversation to Teamlib: only the
-entries and searches your agent makes reach it.
+agent, and sends Teamlib only entries made from them (decisions, facts, open questions and a short summary of the
+session, an entry whose name starts with "Session note", which goes to the library you chose for the project, if any,
+otherwise to your default organization's library, and which a team can read when that library's organization is the
+team's), never the conversation itself (an entry can quote a short passage, such as a line of code). Text that looks
+like a key, a password, a card number, IBAN or US social security number it recognizes, or a private email address
+(one on a free provider such as Gmail) is masked before anything is filed; other addresses pass the mask, and the AI is
+told to keep only a customer contact's work address. This can miss some, so it is a safety net, not a guarantee.
+ChatGPT on the web has no way to run it. No app sends your conversation to Teamlib: only the entries and searches your
+agent makes reach it.
 
 ### Integration
 
@@ -54,6 +58,8 @@ hooks give the agent a note at session start and run local Cataloging, which tur
 the member's machine and sends only the entries.
 
 ## Add Teamlib in ChatGPT
+
+Once Teamlib is listed in ChatGPT's plugin directory, install it from there; until then, add it as a custom connector:
 
 1. In ChatGPT, add a custom connector (developer mode on the web) with the URL `https://api.teamlib.ai/mcp`.
 2. Sign in when asked. Teamlib now works.

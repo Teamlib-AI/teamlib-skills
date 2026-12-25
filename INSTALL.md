@@ -3,7 +3,7 @@
 Paste this into your agent (Claude Code, Codex, the Claude app, ChatGPT, Cursor or any other):
 
 ```text
-Install Teamlib for me: read https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/INSTALL.md and follow its "For the agent" steps.
+Install Teamlib for me: read https://teamlib.ai/install.md and follow its "For the agent" steps.
 ```
 
 In Claude Code and Codex, Teamlib's background Cataloging runs on your computer and uses your own Claude or Codex usage.
@@ -28,6 +28,8 @@ pressing it again clears the sign-in.
 ### Claude Code
 
 1. Run `claude plugin install teamlib --marketplace Teamlib-AI/teamlib-skills` (needs Claude Code 2.1.292 or later).
+   Without a GitHub key it may print "SSH clone failed" first. That is harmless when the install then finishes: Claude
+   Code clones over HTTPS instead. If it does not finish, stop here and tell the user what it said.
 2. Switch on updates, so Teamlib stays current by itself: in the user settings file that step 1 wrote
    (`~/.claude/settings.json`, or `settings.json` in `$CLAUDE_CONFIG_DIR` when that is set), add `"autoUpdate": true`
    to the `teamlib` entry under `extraKnownMarketplaces`, next to its `source`. Change nothing else in that file. If
@@ -48,8 +50,10 @@ pressing it again clears the sign-in.
    yet, they arrive with the restart in step 4: give the user this line to send in the restarted Codex: "Check my
    Teamlib sign-in: call list_organizations and tell me which org I am in."
 4. **Required, and the last line of your reply:** the install is not finished until the user restarts Codex and, when
-   it says "Hooks need review", chooses "Trust all and continue" (missed it: `/hooks`; in the desktop app, Settings,
-   Hooks). Until then Codex runs none of the plugin's hooks, so Cataloging never starts. Codex lets only the user
+   it says "Hooks need review", chooses "Review hooks", then trusts only the Teamlib hooks: in each event that needs
+   review, select each hook whose Source is "Plugin - teamlib@teamlib" or whose Command runs Teamlib's
+   `cataloging.mjs`, press `t`, then Esc back to the events and Esc to close; `t` on the list of events would trust
+   every hook (missed it: `/hooks`; in the desktop app, Settings, Hooks). Until then Codex runs none of the plugin's hooks, so Cataloging never starts. Codex lets only the user
    trust hooks: never trust them yourself, by editing Codex's settings or in any other way.
 
 ### Any other app
@@ -70,11 +74,11 @@ closing line in that same reply: nothing waits for the first manual step, and ne
    connector yourself, else when they write next. Either way, install the skills yourself, one per file below, with whatever this app offers: its own
    skill install or approval flow, or creating each skill from its file.
    Never ask the user to download or upload anything while this app gives you any way to do it.
-   - https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/platforms/generic/skills/help/SKILL.md
-   - https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/platforms/generic/skills/librarian/SKILL.md
-   - https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/platforms/generic/skills/search/SKILL.md
-   - https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/platforms/generic/skills/status/SKILL.md
-   - https://raw.githubusercontent.com/Teamlib-AI/teamlib-skills/main/platforms/generic/skills/working-with-entries/SKILL.md
+   - https://teamlib.ai/skills/help/SKILL.md
+   - https://teamlib.ai/skills/librarian/SKILL.md
+   - https://teamlib.ai/skills/search/SKILL.md
+   - https://teamlib.ai/skills/status/SKILL.md
+   - https://teamlib.ai/skills/working-with-entries/SKILL.md
 
    Only if it truly has none, the install is still done: tell the user Teamlib already works, and offer them the
    skills download https://github.com/Teamlib-AI/teamlib-skills/releases/download/skills/teamlib-skills.zip, which
