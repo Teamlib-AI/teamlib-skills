@@ -1,8 +1,24 @@
 # Changelog: Teamlib for Claude
 
-Claude versions only, in the words members see. Members get a version once it is published, by a release tag or by hand
-(`(untagged)` below); merging a change publishes nothing. A `claude-vX.Y.Z` tag adds GitHub release notes: that
-version's entry, which sums up what is new since the previous published version. A date marks a published version.
+Claude versions only, in the words members see. A date marks a published version; merging a change publishes nothing.
+`(untagged)` after 0.7.9 marks a version that was never published on its own: what it changed reaches members with the
+next version that has a date. Up to 0.7.9, members got every version as soon as it was merged. A `claude-vX.Y.Z` tag adds
+GitHub release notes: that version's entry, which sums up what is new since the previous published version.
+
+## 0.8.17 (2026-12-25)
+
+New since 0.8.15, the version published before this one:
+
+- Your agent can list an organization's teams and see who is in one, without a permission prompt.
+- If your Codex plan or version does not offer GPT-6 Luna, past Codex sessions you let Teamlib learn from wait without
+  a limit, and Teamlib deletes nothing of them.
+- Corrected below, in 0.8.15: new Codex sessions, which only Teamlib's Codex plugin saves from, then wait up to 7 days,
+  not until your plan offers it; after that, what was not saved is deleted from your computer.
+
+## 0.8.16 (untagged)
+
+- Your agent can list an organization's teams and see who is in one, without a permission prompt.
+- Corrected below, in 0.8.15: without GPT-6 Luna, new Codex sessions wait up to 7 days, not until your plan offers it.
 
 ## 0.8.15 (2026-12-24)
 
@@ -30,7 +46,8 @@ New since 0.7.9, the version published before this one:
   says so. Signed out, sessions wait up to 14 days; after that, what was not saved is deleted from your computer. An
   entry Teamlib refuses again and again also stays on your computer, shows in status, and is not sent again yet.
 - For a task about one customer, project or company, the agent's search shows that customer's entries first.
-- Codex sessions are read by GPT-6 Luna. If your Codex plan or version does not offer it, they wait until it does.
+- Codex sessions are read by GPT-6 Luna. If your Codex plan or version does not offer it, new sessions wait up to 7 days;
+  after that, what was not saved is deleted from your computer.
 - Searching, reading and adding entries runs without a permission prompt through a claude.ai connector named "Teamlib"
   too.
 

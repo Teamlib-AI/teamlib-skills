@@ -30,6 +30,12 @@
         "list_members": {
           "approval_mode": "approve"
         },
+        "list_teams": {
+          "approval_mode": "approve"
+        },
+        "read_team": {
+          "approval_mode": "approve"
+        },
         "list_entry_links": {
           "approval_mode": "approve"
         },

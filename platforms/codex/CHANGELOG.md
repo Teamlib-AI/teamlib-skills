@@ -1,8 +1,24 @@
 # Changelog: Teamlib for Codex
 
-Codex versions only, in the words members see. Members get a version once it is published, by a release tag or by hand
-(`(untagged)` below); merging a change publishes nothing. A `codex-vX.Y.Z` tag adds GitHub release notes: that
-version's entry, which sums up what is new since the previous published version. A date marks a published version.
+Codex versions only, in the words members see. A date marks a published version; merging a change publishes nothing.
+`(untagged)` after 0.4.9 marks a version that was never published on its own: what it changed reaches members with the
+next version that has a date. Up to 0.4.9, members got every version as soon as it was merged. A `codex-vX.Y.Z` tag adds
+GitHub release notes: that version's entry, which sums up what is new since the previous published version.
+
+## 0.5.16 (2026-12-25)
+
+New since 0.5.14, the version published before this one:
+
+- Your agent can list an organization's teams and see who is in one, without a permission prompt.
+- If your Codex plan or version does not offer GPT-6 Luna, past Codex sessions you let Teamlib learn from wait without
+  a limit, and Teamlib deletes nothing of them.
+- Corrected below, in 0.5.14: new Codex sessions then wait up to 7 days, not until your plan offers it; after that, what
+  was not saved is deleted from your computer.
+
+## 0.5.15 (untagged)
+
+- Your agent can list an organization's teams and see who is in one, without a permission prompt.
+- Corrected below, in 0.5.14: without GPT-6 Luna, new Codex sessions wait up to 7 days, not until your plan offers it.
 
 ## 0.5.14 (2026-12-24)
 
@@ -30,7 +46,8 @@ New since 0.4.9, the version published before this one:
   says so. Signed out, sessions wait up to 14 days; after that, what was not saved is deleted from your computer. An
   entry Teamlib refuses again and again also stays on your computer, shows in status, and is not sent again yet.
 - For a task about one customer, project or company, the agent's search shows that customer's entries first.
-- Codex sessions are read by GPT-6 Luna. If your Codex plan or version does not offer it, they wait until it does.
+- Codex sessions are read by GPT-6 Luna. If your Codex plan or version does not offer it, new sessions wait up to 7 days;
+  after that, what was not saved is deleted from your computer.
 - Codex asks you to review Teamlib's hooks after this update: choose "Review hooks" and press `t` only on Teamlib's
   hooks, not "Trust all and continue". Codex may ask again at a later start for a new Teamlib hook; trust only
   Teamlib's.
@@ -104,8 +121,8 @@ New since 0.4.9, the version published before this one:
 ## 0.5.6 (untagged)
 
 - Turning sessions into entries uses GPT-6 Luna at high effort now, not the model and effort you set for your own
-  sessions. If your Codex plan or version doesn't offer Luna, your Codex sessions wait and no other model is used;
-  updating Codex may be enough. Teamlib's status says so, and when it tries again.
+  sessions. If your Codex plan or version doesn't offer Luna, your Codex sessions wait, each up to 7 days, and no
+  other model is used; updating Codex may be enough. Teamlib's status says so, and when it tries again.
 - Before you confirm learning from past sessions, Teamlib says which model reads the sessions of each app, on your own plan.
 - Only you can move a project to another library, not a program.
 

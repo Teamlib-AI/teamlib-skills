@@ -37,11 +37,11 @@ nothing. To stop it, remove the plugin.
 
 ## Permission prompts
 
-The plugin writes no settings file, but a `PreToolUse` hook auto-approves 14 of Teamlib's own tools, so they run
+The plugin writes no settings file, but a `PreToolUse` hook auto-approves 16 of Teamlib's own tools, so they run
 without a permission prompt: the tools that only read, and `create_entry`, which only adds a new entry and never
 replaces one: `search`, `read_entry`,
 `read_entries`, `list_entries`, `list_libraries`, `read_library`, `list_organizations`, `read_organization`,
-`list_members`, `list_entry_links`, `list_facts`, `list_entry_versions`, `read_entry_version` and `create_entry`. It
+`list_members`, `list_teams`, `read_team`, `list_entry_links`, `list_facts`, `list_entry_versions`, `read_entry_version` and `create_entry`. It
 matches no other tool, so `update_entry`, `rename_library`, `unlink_entries`, `write_facts`, `restore_entry_version`,
 `archive_entry`, `create_library` and `link_entries` ask you as usual, and so does every tool of other plugins and
 servers. The hook matches these tools under the plugin's names (`mcp__plugin_teamlib_teamlib__<tool>`) and under the

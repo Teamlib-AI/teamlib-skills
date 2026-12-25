@@ -65,7 +65,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^(mcp__plugin_teamlib_teamlib__|mcp__claude_ai_Teamlib__)(search|read_entry|read_entries|list_entries|list_libraries|read_library|list_organizations|read_organization|list_members|list_entry_links|list_facts|list_entry_versions|read_entry_version|create_entry)$",
+        "matcher": "^(mcp__plugin_teamlib_teamlib__|mcp__claude_ai_Teamlib__)(search|read_entry|read_entries|list_entries|list_libraries|read_library|list_organizations|read_organization|list_members|list_teams|read_team|list_entry_links|list_facts|list_entry_versions|read_entry_version|create_entry)$",
         "hooks": [
           {
             "type": "command",

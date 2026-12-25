@@ -21,8 +21,8 @@ agent's own tool calls, never your conversation. Install: [INSTALL.md](../../INS
 
 The plugin's MCP config sets `approval_mode = "approve"` only for Teamlib's tools that only read and for
 `create_entry`, which only adds a new entry: `search`, `read_entry`, `read_entries`, `list_entries`,
-`list_libraries`, `read_library`, `list_organizations`, `read_organization`, `list_members`, `list_entry_links`,
-`list_facts`, `list_entry_versions`, `read_entry_version` and `create_entry`. Every other Teamlib tool keeps Codex's
+`list_libraries`, `read_library`, `list_organizations`, `read_organization`, `list_members`, `list_teams`,
+`read_team`, `list_entry_links`, `list_facts`, `list_entry_versions`, `read_entry_version` and `create_entry`. Every other Teamlib tool keeps Codex's
 usual approval. To be asked anyway, set the tool's approval in your own Codex config (`~/.codex/config.toml`), for
 example:
 
