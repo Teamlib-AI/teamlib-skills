@@ -21,6 +21,7 @@ Every Teamlib tool named here is in your tool list under its own name: call it d
 | Entries that replace, depend on or go with each other | `list_entry_links`, `link_entries`, `unlink_entries` |
 | Libraries | `list_libraries`, `read_library`, `create_library`, `rename_library` |
 | Organizations and people | `list_organizations`, `read_organization`, `list_members`; for teams `list_teams`, `read_team` |
+| What is left for the member to do after installing Teamlib | `setup` |
 
 ## How they fit together
 

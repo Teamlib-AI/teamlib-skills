@@ -5,6 +5,11 @@ Codex versions only, in the words members see. A date marks a published version;
 next version that has a date. Up to 0.4.9, members got every version as soon as it was merged. A `codex-vX.Y.Z` tag adds
 GitHub release notes: that version's entry, which sums up what is new since the previous published version.
 
+## 0.5.17 (untagged)
+
+- Teamlib's new tool `setup`, which only reads, runs without a permission prompt.
+- "Set up Teamlib" is the first of the plugin's three starter prompts.
+
 ## 0.5.16 (2026-12-25)
 
 New since 0.5.14, the version published before this one:

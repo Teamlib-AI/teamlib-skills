@@ -5,6 +5,10 @@ Claude versions only, in the words members see. A date marks a published version
 next version that has a date. Up to 0.7.9, members got every version as soon as it was merged. A `claude-vX.Y.Z` tag adds
 GitHub release notes: that version's entry, which sums up what is new since the previous published version.
 
+## 0.8.18 (untagged)
+
+- Teamlib's new tool `setup`, which only reads, runs without a permission prompt.
+
 ## 0.8.17 (2026-12-25)
 
 New since 0.8.15, the version published before this one:

@@ -48,6 +48,9 @@
         "read_entry_version": {
           "approval_mode": "approve"
         },
+        "setup": {
+          "approval_mode": "approve"
+        },
         "create_entry": {
           "approval_mode": "approve"
         }

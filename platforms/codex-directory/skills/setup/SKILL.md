@@ -7,8 +7,7 @@ description: Set up Teamlib, or check that it still works. Use when the member a
 
 Teamlib keeps your team's decisions, rules, preferences and how-tos as entries in shared libraries, so every member's agent can find them and file new ones. This skill signs the member in, checks the sign-in, names the organization new entries
 go to, and sets up updates. Teamlib itself is a remote MCP server at `https://api.teamlib.ai/mcp`. It never changes the
-member's instruction files or permission settings: the agent already learns when to search and when to save from
-the teamlib:librarian skill.
+member's instruction files or permission settings: step 9 shows what only the member can do.
 
 **Safe to run again.** Every step first looks at what is already there and changes only what is missing. Never
 reinstall, reconfigure or ask again about something that already works or was already answered.
@@ -91,3 +90,9 @@ In Codex:
 Tell the member in a few lines: signed in as whom, where new entries go, whether auto-update is on, and anything
 still to fix. Never print a token, a cookie or a sign-in link that
 carries one.
+
+## 9. What only the member can do
+
+Once the sign-in works, call the Teamlib tool `setup` and show the member both texts it returns, `globalInstructions`
+and `computerSetup`, word for word. Both are for the member to act on: never change their instruction files or settings
+yourself.

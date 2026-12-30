@@ -1,6 +1,6 @@
 {
   "name": "teamlib",
-  "version": "0.5.16",
+  "version": "0.5.17",
   "description": "Connects Codex to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, local Cataloging that turns your sessions into entries with your own Codex, and setup, search, status and help commands. Teamlib receives only entries and the agent's own tool calls, never the conversation.",
   "author": {
     "name": "Teamlib",
@@ -36,9 +36,9 @@
     "privacyPolicyURL": "https://teamlib.ai/privacy",
     "termsOfServiceURL": "https://teamlib.ai/terms",
     "defaultPrompt": [
+      "Set up Teamlib",
       "Search Teamlib: what did we decide about annual plan pricing?",
-      "Save this to Teamlib as our client onboarding checklist.",
-      "Show me the earlier versions of our refund policy entry."
+      "Save this to Teamlib as our client onboarding checklist."
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"

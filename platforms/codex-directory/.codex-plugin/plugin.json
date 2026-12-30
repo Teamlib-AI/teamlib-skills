@@ -1,6 +1,6 @@
 {
   "name": "teamlib",
-  "version": "0.5.16",
+  "version": "0.5.17",
   "description": "Connects ChatGPT and Codex to Teamlib, your team's shared library: recall before answering about past work, decisions, rules, fixes and facts saved as entries, and setup, search, status and help skills. Teamlib receives only entries and the agent's own tool calls, never the conversation. For automatic Cataloging in Codex, which turns your sessions into entries on your own computer, install the full Teamlib plugin from GitHub: https://github.com/Teamlib-AI/teamlib-skills",
   "author": {
     "name": "Teamlib",
@@ -36,9 +36,9 @@
     "privacyPolicyURL": "https://teamlib.ai/privacy",
     "termsOfServiceURL": "https://teamlib.ai/terms",
     "defaultPrompt": [
+      "Set up Teamlib",
       "Search Teamlib: what did we decide about annual plan pricing?",
-      "Save this to Teamlib as our client onboarding checklist.",
-      "Show me the earlier versions of our refund policy entry."
+      "Save this to Teamlib as our client onboarding checklist."
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
@@ -102,7 +102,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "First release in the plugin directory. Search your team's Teamlib entries and read them in full, save a decision or fact as a new entry, browse your organizations and libraries, see and restore an entry's earlier versions, and link related entries. Sign in with your Teamlib account."
+        "release_notes": "New since 0.4.9: you no longer need an invitation to start. The first sign-in creates your own Teamlib account; to join a team's organization, an owner or admin of it invites you. Your agent can now list an organization's teams and see who is in one. When you ask about one customer, project or company, its entries come first in search. When saving, your agent is told to keep customer details and agreed prices, and by default to leave out card and bank numbers, sensitive personal data, the company's non-public money figures and employee matters. This is an instruction to the AI, not a filter, so it catches most cases, not all. Setup says plainly where new entries go and what to check when sign-in keeps failing. Setup now ends by showing you a text to add to your own global instructions and where to set up Teamlib on your computer. \"Set up Teamlib\" is a new starter prompt."
       }
     }
   }
